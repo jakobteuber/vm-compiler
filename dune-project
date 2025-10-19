@@ -5,22 +5,21 @@
 (generate_opam_files true)
 
 (source
- (github username/reponame))
+ (github jakobteuber/vm-compiler))
 
-(authors "Author Name")
+(authors "Jakob Teuber")
 
-(maintainers "Maintainer Name")
+(maintainers "Jakob Teuber")
 
 (license LICENSE)
 
-(documentation https://url/to/documentation)
+(documentation https://github.com/jakobteuber/vm-compiler)
 
 (package
  (name compiler)
  (synopsis "A short synopsis")
  (description "A longer description")
  (depends ocaml dune)
- (tags
-  (topics "to describe" your project)))
+ (tags (compiler)))
 
 ; See the complete stanza docs at https://dune.readthedocs.io/en/stable/dune-files.html#dune-project

@@ -1,0 +1,10 @@
+let factorial = fun n -> (
+  let rec helper = fun acc k -> (
+    if k <= 0 then 
+      1
+    else 
+      helper (acc * k) (n - 1)
+  ) in 
+  helper 0 n 
+) in 
+factorial 5

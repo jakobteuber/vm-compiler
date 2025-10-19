@@ -1,2 +1,6 @@
-(test
- (name test_compiler))
+(library
+ (name test_compiler)
+ (libraries compiler core)
+ (preprocess
+  (pps ppx_inline_test ppx_expect ppx_assert))
+ (inline_tests))

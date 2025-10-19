@@ -1,28 +1,37 @@
-open Compiler
+open Core
 
-let read_file name = 
-  let f = In_channel.open_text name in 
-  let rec helper acc = 
-    let line = In_channel.input_line f in 
-    match line with 
-    | Some l -> helper (l::acc)
-    | None -> acc
-    in 
-  helper []
-      |> List.rev 
-      |> String.concat ""
+let help name = 
+  Printf.eprintf "Usage: %s [language] [file]\n" name;
+  Printf.eprintf " Languages:\n";
+  Printf.eprintf "   c       - a simple C-like language\n";
+  Printf.eprintf "   puf-cbv - a simple functional language with call by value semantics\n";
+  Printf.eprintf "   puf-cbn - a simple functional language with call by need semantics\n";
+  Printf.eprintf "\n";
+  Printf.eprintf " See: \n"
+;;
 
-
-let () = 
-  let usage = " [language] [file]" in 
-  let arg_len = Array.length Sys.argv in
-  if arg_len == 3 then 
-    let language = Array.get Sys.argv 1 in
-    let filename = Array.get Sys.argv 2 in 
-    let text = read_file filename in 
-    match String.lowercase_ascii language with
-    | "puf" -> print_endline (PufCompiler.compile text)
-    | _ -> failwith ("bad language: " ^ language)
+let main (): unit = 
+  let args = Sys.get_argv () in
+  let arg_len = Array.length args in
+  let get_arg = Array.get args in
+  let prog_name = get_arg 0 in
+  if arg_len = 3 then 
+    let language = get_arg 1 |> String.lowercase in
+    let filename = get_arg 2 in 
+    let text = In_channel.read_all filename in 
+    match language with
+    | "puf-cbv" -> Compiler.PufCompiler.compile false text
+    | "puf-cbn" -> Compiler.PufCompiler.compile true text
+    | "c" -> Compiler.CCompiler.compile text
+    | _ -> 
+      Printf.printf "No language: `%s`\n\n" language;
+      help prog_name;
   else
-    print_string (Array.get Sys.argv 0);
-    print_endline usage;
+    help prog_name;
+  ;;
+
+
+
+
+let () = main();
+  
